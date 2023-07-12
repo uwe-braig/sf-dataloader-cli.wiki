@@ -1,6 +1,6 @@
 # Getting Started
 
-For an Overview on what it is, what it does for you and how to install it, please see the [README](../..):
+For an Overview on what it is, what it does for you and how to install it, please see the [README](../../sf-dataloader-cli#readme):
 - What is it?
 - Why would you need it?
 - How does it look like?
