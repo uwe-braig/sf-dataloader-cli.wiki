@@ -10,7 +10,7 @@ Key characteristics are:
 * For authentication, the first parameter needs to be an authorization token as created by `Get-SfAuthToken`.
 * The key parameters are 
   * The target entity/object name.
-  * The source .csv file.
+  * The source .csv or .xlsx file.
   * A mapping file to map the field names in the .csv file to the API field name of the target org.
 * You don't need to always write a mapping file: In many cases it can auto-create the field mapping for you.
 * The .csv file format is expected to be
@@ -64,7 +64,7 @@ Let's say, we've got an unique external ID field `ErpCustomerNumber__c` on the A
 
 We can now UPSERT this to the target org via:
 
-`sfupsert $MyTargetOrg Account .\ErpAccounts.csv ErpCustomerNumber__c`
+`sfupsert $MyTargetOrg Account ErpCustomerNumber__c .\ErpAccounts.csv`
 
 This does same auto-creation of a mapping file as in the example above.
 Key difference is that you need to explicitly state the field name that is to be used a external ID field.
@@ -91,7 +91,7 @@ We will need a .csv file `.\ErpInvoices.csv` with the following content of 3 inv
 
 We can now UPSERT these invoice records to the target org via:
 
-`sfupsert $MyTargetOrg Invoice__c .\ErpInvoices.csv ErpInvoiceNumber__c`
+`sfupsert $MyTargetOrg Invoice__c ErpInvoiceNumber__c .\ErpInvoices.csv`
 
 * This does same auto-creation of a mapping file as in the example above.
 * It states the field `Invoice__c.ErpInvoiceNumber__c` as the unique ID for each invoice record.
