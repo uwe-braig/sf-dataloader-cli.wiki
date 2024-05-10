@@ -564,7 +564,7 @@ __SYNOPSIS__
     
 __SYNTAX__
 
-    Import-SfRecords [-SfAuthToken] <Hashtable> [-Object] <String> [[-Path] <String>] -ExternalIdField <String> [-MappingFile <String>] [-Bulk <String>] [-BatchSize <Int32>] [<CommonParameters>]
+    Import-SfRecords [-SfAuthToken] <Hashtable> [-ExternalIdField <String>] [-Object] <String> [[-Path] <String>] [-MappingFile <String>] [-Bulk <String>] [-BatchSize <Int32>] [<CommonParameters>]
     
     
 __DESCRIPTION__
@@ -588,13 +588,13 @@ __PARAMETERS__
     -Object <String>
         API name of the sObject/entity.
         
+    -ExternalIdField <String>
+        API name of the field to be used as External ID field during UPSERT operation.
+        
     -Path <String>
         Path and filename of the input .csv file. 
         Needs to include the '.csv' extension.
         If no file name is provided, it will look for the default name "<Object>.csv" in the current directory.
-        
-    -ExternalIdField <String>
-        API name of the field to be used as External ID field during UPSERT operation.
         
     -MappingFile <String>
         Path and filename of the '.sdl' mapping file. 
